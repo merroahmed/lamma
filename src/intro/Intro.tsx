@@ -39,16 +39,20 @@ function Film({ onDone, onFail }: { onDone: () => void; onFail: () => void }) {
   useEffect(() => {
     const v = video.current!
     box.current?.focus({ preventScroll: true })
-    v.play().catch(e => { if (e.name === 'NotAllowedError') setBlocked(true) })
+    let started = false
+    const start = () => { if (started) return; started = true; v.play().catch(e => { if (e.name === 'NotAllowedError') setBlocked(true) }) }
+    // begin once it can run to the end without stopping, or after a few seconds with whatever has arrived
+    if (v.readyState === 4) start(); else v.addEventListener('canplaythrough', start, { once: true })
+    const soon = setTimeout(start, 6000)
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') leave(true) }
     addEventListener('keydown', key)
-    // a connection too slow for a film gets the storyboard instead of a black screen
-    const slow = setTimeout(() => { if (v.readyState < 3) onFail() }, 12000)
+    // a connection too slow for a film gets the storyboard; a film that has begun is never swapped out
+    const slow = setTimeout(() => { if (!v.currentTime) onFail() }, 14000)
 
     let raf = 0
     const tick = () => { raf = requestAnimationFrame(tick); if (v.currentTime > WHITE_AT) leave(true) }
     raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); clearTimeout(slow); removeEventListener('keydown', key) }
+    return () => { cancelAnimationFrame(raf); clearTimeout(soon); clearTimeout(slow); removeEventListener('keydown', key) }
   }, [leave, onFail])
 
   return (
@@ -57,6 +61,7 @@ function Film({ onDone, onFail }: { onDone: () => void; onFail: () => void }) {
         <source src={`./film/intro-${layout}.webm`} type='video/webm; codecs="vp9, opus"' />
         <source src={`./film/intro-${layout}.mp4`} type="video/mp4" onError={onFail} />
       </video>
+      {!ready && <p aria-hidden="true" className="display pointer-events-none absolute inset-0 grid animate-pulse place-items-center text-[clamp(4rem,12vw,9rem)] text-white motion-reduce:animate-none">لَمّة</p>}
       <ul className="sr-only">{LINES.map(l => <li key={l.text}>{l.text}</li>)}</ul>
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-8">
         <Skip onDone={() => leave(true)} />
