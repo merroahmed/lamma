@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><script type=module>
+import { Input, ALL_FORMATS, UrlSource, Output, Mp4OutputFormat, WebMOutputFormat, BufferTarget, Conversion } from 'mediabunny'
+// Re-encodes a rendered film small enough for a 3 Mbit/s line. kind: webm (VP9) or mp4 (H.264)
+window.shrink=async(url,kind,rate)=>{
+  const input=new Input({source:new UrlSource(url),formats:ALL_FORMATS}),webm=kind==='webm'
+  const output=new Output({format:webm?new WebMOutputFormat():new Mp4OutputFormat({fastStart:'in-memory'}),target:new BufferTarget()})
+  const c=await Conversion.init({input,output,video:{codec:webm?'vp9':'avc',bitrate:rate,keyFrameInterval:4,forceTranscode:true,hardwareAcceleration:webm?'prefer-software':'no-preference'},audio:webm?{codec:'opus',bitrate:96e3}:{}})
+  await c.execute();const u=new Uint8Array(output.target.buffer);return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(new Blob([u]))})
+}
+document.title='ready'
+</script>

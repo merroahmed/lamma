@@ -53,7 +53,10 @@ function Film({ onDone, onFail }: { onDone: () => void; onFail: () => void }) {
 
   return (
     <div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label="مقدمة لَمّة" className={`fixed inset-0 z-50 overflow-hidden outline-none transition-opacity duration-400 ${leaving ? 'opacity-0' : ''} ${ready ? 'bg-white' : 'bg-[#120c09]'}`}>
-      <video ref={video} src={`./film/intro-${layout}.mp4`} muted={muted} playsInline preload="auto" onPlaying={() => { setReady(true); setBlocked(false) }} onEnded={() => leave(true)} onError={onFail} className="absolute inset-0 size-full bg-[#120c09] object-cover" aria-hidden="true" tabIndex={-1} />
+      <video ref={video} muted={muted} playsInline preload="auto" onPlaying={() => { setReady(true); setBlocked(false) }} onEnded={() => leave(true)} className="absolute inset-0 size-full bg-[#120c09] object-cover" aria-hidden="true" tabIndex={-1}>
+        <source src={`./film/intro-${layout}.webm`} type='video/webm; codecs="vp9, opus"' />
+        <source src={`./film/intro-${layout}.mp4`} type="video/mp4" onError={onFail} />
+      </video>
       <ul className="sr-only">{LINES.map(l => <li key={l.text}>{l.text}</li>)}</ul>
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-8">
         <Skip onDone={() => leave(true)} />

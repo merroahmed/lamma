@@ -28,7 +28,7 @@ const jobs = [
     ok(await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length === 0), 'nothing is animating')
   }),
   guard('film failure', async () => {
-    const c = await b.newContext(), p = await c.newPage(); await p.route('**/*.mp4', r => r.abort()); await p.goto(base + '/#/')
+    const c = await b.newContext(), p = await c.newPage(); await p.route('**/film/intro-*', r => r.abort()); await p.goto(base + '/#/')
     await btn(p, 'افتحي التلاجة').waitFor(); ok(true, 'if the film cannot load, the storyboard takes over')
   }),
   guard('matching', async () => {

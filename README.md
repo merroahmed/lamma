@@ -14,6 +14,8 @@ npm run build    # type-check, then a static site in dist/
 npm run preview  # serve dist/
 ```
 
+The site is live at https://merroahmed.github.io/lamma/, served from the `gh-pages` branch, which holds the contents of `dist/`.
+
 Routes use the URL hash, so `dist/` works on any static host without rewrite rules.
 
 ## Where data lives
@@ -48,6 +50,8 @@ node tools/fetch-models.mjs && node tools/fetch-textures.mjs
 npx vite --config tools/film/vite.config.ts        # leave running
 cd tools
 node film/render.mjs wide && node film/render.mjs tall && node film/render.mjs extras
+# move the two mp4 files out of public/film into a folder, then make the small ones the site serves:
+node film/shrink.mjs path/to/that/folder
 ```
 
 ## Recipes and pictures
