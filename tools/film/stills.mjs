@@ -5,7 +5,7 @@ const [out, layout, w, h, n, ...ts] = process.argv.slice(2)
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const p = await b.newPage({ viewport: { width: +w, height: +h } })
 p.on('console', m => /error|warn/.test(m.type()) && console.log(m.text().slice(0, 300))); p.on('pageerror', e => console.log(e.message))
-await p.goto(`http://localhost:5199/tools/film/index.html?layout=${layout}&w=${w}&h=${h}`)
+await p.goto(`http://localhost:5198/tools/film/index.html?layout=${layout}&w=${w}&h=${h}`)
 await p.waitForFunction(() => document.title === 'ready', null, { timeout: 40000 })
 const tiles = [], cols = +w > +h ? 3 : 6
 for (const [i, t] of ts.entries()) {

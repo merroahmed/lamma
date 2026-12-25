@@ -7,7 +7,7 @@ p.on('pageerror', e => console.log('page:', e.message)); p.on('console', m => m.
 await p.goto((process.env.BASE || 'http://localhost:5199') + '/#/')
 await p.waitForFunction(() => document.querySelector('video')?.currentTime > .1, null, { timeout: 20000 })
 const tiles = [], cols = +w > +h ? 4 : 8, tw = +w > +h ? 480 : 240, th = Math.round(tw * h / w)
-for (const t of [1.6, 5.5, 8.9, 10.2, 11.2, 12.9, 15.5, 17.8, 20.5, 22.5, 24, 25.2]) {
+for (const t of [.9, 1.8, 2.9, 3.85, 4.6, 5.5, 6.6, 7.4, 8.4, 9.2, 9.9, 10.8, 11.8, 12.3]) {
   await p.waitForFunction(t => (document.querySelector('video')?.currentTime ?? 99) >= t, t, { timeout: 40000 })
   const v = await p.evaluate(() => document.querySelector('video')?.currentTime); tiles.push({ t: v, b: await p.screenshot() })
 }

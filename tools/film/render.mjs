@@ -4,7 +4,7 @@ import sharp from 'sharp'
 import fs from 'node:fs'
 const mode = process.argv[2], pub = new URL('../../public/film/', import.meta.url)
 fs.mkdirSync(pub, { recursive: true })
-const conf = { wide: [1600, 900, 24, 3.2e6], tall: [720, 1280, 24, 2.4e6] }
+const conf = { wide: [1600, 900, 24, 5e6], tall: [720, 1280, 24, 4e6] }
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const open = async (layout, w, h, n = 24, rate = 3e6) => {
   const p = await b.newPage({ viewport: { width: w, height: h } }); p.setDefaultTimeout(0)
@@ -18,15 +18,13 @@ if (conf[mode]) {
   const buf = Buffer.from(await p.evaluate(() => go()), 'base64'); clearInterval(iv)
   fs.writeFileSync(new URL(`intro-${mode}.mp4`, pub), buf); console.log(mode, (buf.length / 1e6).toFixed(1) + 'MB', (Date.now() - t) / 1000 | 0, 's')
 } else {
-  const tracks = {}
   for (const [l, [w, h]] of Object.entries(conf)) {
-    const p = await open(l, w, h); tracks[l] = await p.evaluate(() => track())
-    for (const [i, t] of [5, 12.3, 20.2].entries()) await sharp(Buffer.from(await p.evaluate(t => still(t, 40), t), 'base64')).webp({ quality: 80 }).toFile(new URL(`still-${l}-${i + 1}.webp`, pub).pathname.slice(1))
+    const p = await open(l, w, h)
+    for (const [i, t] of [1.45, 7.05, 9.4].entries()) await sharp(Buffer.from(await p.evaluate(t => still(t, 40), t), 'base64')).webp({ quality: 80 }).toFile(new URL(`still-${l}-${i + 1}.webp`, pub).pathname.slice(1))
     if (l === 'wide') for (const row of [0, 1, 2]) for (const [s, n] of [[-1, 'l'], [1, 'r']])
       await sharp(Buffer.from(await p.evaluate(a => shelf(...a), [row, s, 2000, 1400]), 'base64')).resize(1000).webp({ quality: 84, alphaQuality: 90 }).toFile(new URL(`shelf-${row}${n}.webp`, pub).pathname.slice(1))
     await p.close()
   }
-  fs.mkdirSync(new URL('../../src/intro/', import.meta.url), { recursive: true })
-  fs.writeFileSync(new URL('../../src/intro/track.json', import.meta.url), JSON.stringify(tracks)); console.log('extras done')
+  console.log('extras done')
 }
 await b.close()

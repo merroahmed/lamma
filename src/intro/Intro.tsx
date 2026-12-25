@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon'
-import tracks from './track.json'
 
 type Who = 'mother' | 'girl' | 'boy' | 'small'
-type Line = { who: Who; text: string; from: number; to: number; tone: string; tilt: number }
-/** Times match the acting in tools/film/film.ts */
+type Line = { who: Who; text: string; tone: string }
+/** What the film says in giant type, for the still version and for screen readers */
 const LINES: Line[] = [
-  { who: 'mother', text: 'هتتغدوا إيه النهارده يا حبايبي؟', from: 3.4, to: 7.2, tone: 'bg-white text-ink', tilt: 0 },
-  { who: 'small', text: 'أي حاجة يا ماما!', from: 7.95, to: 10.3, tone: 'bg-orange text-ink', tilt: -3 },
-  { who: 'boy', text: 'مش عارف!', from: 9.95, to: 12, tone: 'bg-ink text-white', tilt: 2 },
-  { who: 'girl', text: 'اعملي أي حاجة حلوة!', from: 11.7, to: 14.4, tone: 'bg-tomato text-white', tilt: -2 },
+  { who: 'mother', text: 'هتتغدوا إيه النهارده يا حبايبي؟', tone: 'bg-white text-ink' },
+  { who: 'small', text: 'أي حاجة يا ماما!', tone: 'bg-orange text-ink' },
+  { who: 'boy', text: 'مش عارف!', tone: 'bg-ink text-white' },
+  { who: 'girl', text: 'اعملي أي حاجة حلوة!', tone: 'bg-tomato text-white' },
 ]
-type Track = Record<Who, number[]>[]
-const FILM_SIZE = { wide: [1600, 900], tall: [720, 1280] } as const
+/** The film is pure white from here on; the page takes over before it ends */
+const WHITE_AT = 12.5
 const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function Intro({ onDone }: { onDone: () => void }) {
@@ -25,7 +24,7 @@ const Skip = ({ onDone }: { onDone: () => void }) => (
 )
 
 function Film({ onDone, onFail }: { onDone: () => void; onFail: () => void }) {
-  const video = useRef<HTMLVideoElement>(null), title = useRef<HTMLDivElement>(null), lines = useRef<(HTMLParagraphElement | null)[]>([])
+  const video = useRef<HTMLVideoElement>(null)
   const [layout] = useState<'wide' | 'tall'>(() => (innerWidth < innerHeight ? 'tall' : 'wide'))
   const [muted, setMuted] = useState(true), [blocked, setBlocked] = useState(false), [leaving, setLeaving] = useState(false), [ready, setReady] = useState(false)
   const box = useRef<HTMLDivElement>(null), over = useRef(false)
@@ -47,44 +46,15 @@ function Film({ onDone, onFail }: { onDone: () => void; onFail: () => void }) {
     const slow = setTimeout(() => { if (v.readyState < 3) onFail() }, 12000)
 
     let raf = 0
-    const [fw, fh] = FILM_SIZE[layout], track = tracks[layout] as unknown as Track
-    const tick = () => {
-      raf = requestAnimationFrame(tick)
-      const t = v.currentTime, W = innerWidth, H = innerHeight, k = Math.max(W / fw, H / fh)
-      if (title.current) title.current.style.opacity = String(Math.max(0, Math.min(1, (t - .2) / .6, (3 - t) / .6)))
-      LINES.forEach((l, i) => {
-        const el = lines.current[i]; if (!el) return
-        const on = t >= l.from && t < l.to
-        el.dataset.on = String(on)
-        if (t < l.from - .3 || t > l.to + .5) return
-        const a = track[Math.min(track.length - 1, Math.floor(t * 4))][l.who], b = track[Math.min(track.length - 1, Math.floor(t * 4) + 1)][l.who], m = (t * 4) % 1
-        const px = ((a[0] + (b[0] - a[0]) * m) - .5) * fw * k + W / 2, py = ((a[1] + (b[1] - a[1]) * m) - .5) * fh * k + H / 2
-        const w = el.offsetWidth, h = el.offsetHeight, pad = 16
-        // the mother's line sits beside her toward the children; the children's float over their heads
-        const x = Math.min(W - w - pad, Math.max(pad, l.who === 'mother' ? px + W * .02 : px - w / 2)), y = Math.min(H - h - 110, Math.max(84, py - h - H * .075))
-        el.style.transform = `translate3d(${x}px, ${y}px, 0)`
-      })
-      if (t > 26.1) leave(true)
-    }
+    const tick = () => { raf = requestAnimationFrame(tick); if (v.currentTime > WHITE_AT) leave(true) }
     raf = requestAnimationFrame(tick)
     return () => { cancelAnimationFrame(raf); clearTimeout(slow); removeEventListener('keydown', key) }
-  }, [layout, leave, onFail])
+  }, [leave, onFail])
 
   return (
     <div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label="مقدمة لَمّة" className={`fixed inset-0 z-50 overflow-hidden outline-none transition-opacity duration-400 ${leaving ? 'opacity-0' : ''} ${ready ? 'bg-white' : 'bg-[#120c09]'}`}>
       <video ref={video} src={`./film/intro-${layout}.mp4`} muted={muted} playsInline preload="auto" onPlaying={() => { setReady(true); setBlocked(false) }} onEnded={() => leave(true)} onError={onFail} className="absolute inset-0 size-full bg-[#120c09] object-cover" aria-hidden="true" tabIndex={-1} />
-      <div ref={title} className="pointer-events-none absolute inset-x-0 top-[5vh] text-center text-white" style={{ opacity: 0 }}>
-        <p className="display text-[clamp(4rem,9vw,8rem)] drop-shadow-[0_2px_30px_rgb(18_12_9/.8)]">لَمّة</p>
-      </div>
-      <div className="pointer-events-none absolute inset-0" dir="ltr">
-        {LINES.map((l, i) => (
-          <p key={l.text} dir="rtl" ref={el => { lines.current[i] = el }} data-on="false" className="group absolute top-0 left-0 w-max max-w-[calc(100vw-2rem)]">
-            <span className={`display block origin-bottom scale-50 rotate-0 px-5 pt-3 pb-2 opacity-0 transition-[scale,opacity,rotate] duration-300 ease-settle group-data-[on=true]:scale-100 group-data-[on=true]:rotate-(--tilt) group-data-[on=true]:opacity-100 ${l.tone} ${l.who === 'mother' ? 'text-[clamp(1.6rem,4.2vw,3.6rem)]' : 'text-[clamp(1.4rem,3.2vw,2.75rem)]'}`} style={{ '--tilt': `${l.tilt}deg` } as React.CSSProperties}>
-              {l.text.split(' ').map((w, k) => <span key={k} className="inline-block translate-y-3 opacity-0 transition duration-300 ease-settle group-data-[on=true]:translate-y-0 group-data-[on=true]:opacity-100" style={{ transitionDelay: `${120 + k * 110}ms` }}>{w}&nbsp;</span>)}
-            </span>
-          </p>
-        ))}
-      </div>
+      <ul className="sr-only">{LINES.map(l => <li key={l.text}>{l.text}</li>)}</ul>
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-8">
         <Skip onDone={() => leave(true)} />
         <button type="button" aria-pressed={!muted} onClick={() => setMuted(!muted)} className="btn min-h-12 bg-ink/70 px-4 text-white hover:bg-ink"><Icon name={muted ? 'mute' : 'sound'} />{muted ? 'شغّلي الصوت' : 'اقفلي الصوت'}</button>

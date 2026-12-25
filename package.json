@@ -13,7 +13,6 @@
     "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
     "@fontsource/lalezar": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
-    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"

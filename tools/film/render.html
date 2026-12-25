@@ -1,20 +1,19 @@
 <!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
-import { createFilm, DURATION } from './film.ts'
+import { createFilm, DURATION, FPS } from './film.ts'
 import { renderScore } from './score.ts'
 import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource } from 'mediabunny'
 const q=new URLSearchParams(location.search),w=+q.get('w'),h=+q.get('h'),layout=q.get('layout'),n=+q.get('n')||24,rate=+q.get('rate')||3e6
 const film=await createFilm(c,w,h,layout)
 window.b64=async u8=>{const b=new Blob([u8]);return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})}
-window.still=(t,s)=>{film.render(t,s);return c.toDataURL('image/png').split(',')[1]}
+window.still=(t,s)=>{film.render(t,s,false);return c.toDataURL('image/png').split(',')[1]}
 window.shelf=(...a)=>film.shelf(...a).split(',')[1]
-window.track=()=>{const o=[];for(let t=0;t<=DURATION;t+=.25)o.push(film.heads(t));return o}
 window.go=async()=>{
   const out=new Output({format:new Mp4OutputFormat({fastStart:'in-memory'}),target:new BufferTarget()})
-  const v=new CanvasSource(c,{codec:'avc',bitrate:rate,keyFrameInterval:4,latencyMode:'quality'});out.addVideoTrack(v,{frameRate:24})
+  const v=new CanvasSource(c,{codec:'avc',bitrate:rate,keyFrameInterval:2,latencyMode:'quality'});out.addVideoTrack(v,{frameRate:FPS})
   const a=new AudioBufferSource({codec:'aac',bitrate:128e3});out.addAudioTrack(a)
   await out.start();await a.add(await renderScore());a.close()
-  const N=Math.floor(DURATION*24)
-  for(let i=0;i<N;i++){film.render(i/24,n);await v.add(i/24,1/24);window.done=i/N}
+  const N=Math.floor(DURATION*FPS)
+  for(let i=0;i<N;i++){{const t=i/FPS,fast=t>3.6&&t<4.1||t>7.1&&t<7.7;film.render(t,fast?n*2:n)}await v.add(i/FPS,1/FPS);window.done=i/N}
   await out.finalize();return b64(new Uint8Array(out.target.buffer))
 }
 document.title='ready'
