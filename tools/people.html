@@ -1,0 +1,11 @@
+<body style="margin:0;background:#e9e2d8"><canvas id=c width=1600 height=800></canvas><script type=module>
+import * as THREE from 'three'; import {loadPeople} from '/tools/film/people.ts'
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setClearColor('#e9e2d8')
+const s=new THREE.Scene();const cam=new THREE.OrthographicCamera(-2.1,2.1,2,-.1,-10,10)
+s.add(new THREE.HemisphereLight('#fff','#776',2));const l=new THREE.DirectionalLight('#fff',2);l.position.set(2,3,4);s.add(l)
+const lit=new URLSearchParams(location.search).get('lit')
+const P=await loadPeople('/tools/film/assets/people/',lit?new THREE.MeshStandardMaterial({color:'#b98',side:2}):new THREE.MeshBasicMaterial({color:'#140c0a',side:2}))
+const P2=await loadPeople('/tools/film/assets/people/',P.mother.mesh.material)
+;['mother','boy','girl','small'].forEach((n,i)=>{P[n].root.position.x=-1.8+i*.62;P[n].update(0);s.add(P[n].root);P2[n].root.position.x=.55+i*.45;P2[n].root.rotation.y=-Math.PI/2;P2[n].update(0);s.add(P2[n].root)})
+r.render(s,cam);const g=r.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');document.title='ready '+g.getParameter(e.UNMASKED_RENDERER_WEBGL)
+</script>

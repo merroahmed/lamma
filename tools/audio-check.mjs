@@ -1,0 +1,3 @@
+import { chromium } from 'playwright-core'
+const b = await chromium.launch({ channel: 'chrome' }), p = await b.newPage(); await p.goto('http://localhost:5199/icon.svg')
+console.log(await p.evaluate(async f => { const a = new OfflineAudioContext(2, 48000, 48000), d = await a.decodeAudioData(await (await fetch(f)).arrayBuffer()); const c = d.getChannelData(0), o = []; let peak = 0; for (let s = 0; s < d.duration; s++) { let e = 0, n = 0; for (let i = s * 48000; i < Math.min(c.length, (s + 1) * 48000); i++) { e += c[i] ** 2; n++; peak = Math.max(peak, Math.abs(c[i])) } o.push(Math.round(20 * Math.log10(Math.sqrt(e / n) + 1e-6))) } return `peak ${peak.toFixed(2)} dB/s ` + o.join(' ') }, process.argv[2])); await b.close()

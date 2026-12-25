@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import '@fontsource/lalezar/arabic-400.css';
+@import '@fontsource/lalezar/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-700.css';
+
+@theme {
+  --color-tomato: #D62828;
+  --color-tomato-deep: #B01E1E;
+  --color-orange: #F47B35;
+  --color-ink: #292522;
+  --color-ink-soft: #655D57;
+  --color-shelf: #F7F5F3;
+  --color-line: #E4DFDA;
+  --font-display: 'Lalezar', 'IBM Plex Sans Arabic', sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --ease-settle: cubic-bezier(.16, 1, .3, 1);
+  --header: 4.25rem;
+}
+
+@layer base {
+  html { scroll-padding-top: var(--header); -webkit-tap-highlight-color: transparent; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); line-height: 1.75; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, summary, label { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@utility display { font-family: var(--font-display); font-weight: 400; line-height: 1.12; }
+@utility wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+
+/* The glass edge of a fridge shelf. Everything on the site stands on one of these. */
+@utility glass-edge { height: 7px; background: linear-gradient(#fff, #dfe9e7 40%, #b9cbc8 62%, #eef4f3); box-shadow: 0 10px 18px -10px rgb(41 37 34 / .22); }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 4px; font-weight: 700;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease-settle);
+  &:active { transform: scale(.98); }
+}
+@utility btn-main { background: var(--color-tomato); color: #fff; &:hover { background: var(--color-tomato-deep); } }
+@utility btn-line { border: 1.5px solid var(--color-ink); &:hover { background: var(--color-ink); color: #fff; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+  @keyframes pop { from { opacity: 0; scale: .7; } }
+  @keyframes draw { from { stroke-dashoffset: 24; } }
+  @keyframes settle { from { scale: 1.16; opacity: 0; } }
+  @keyframes from-left { from { translate: -34vw 0; scale: 1.5; } }
+  @keyframes from-right { from { translate: 34vw 0; scale: 1.5; } }
+  .rise { animation: rise .7s var(--ease-settle) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+  .pop { animation: pop .3s var(--ease-settle) backwards; }
+  .draw { stroke-dasharray: 24; animation: draw .3s ease-out backwards; }
+  .hero-enter { .settle { animation: settle 1.5s var(--ease-settle) backwards; } .in-l { animation: from-left 1.7s var(--ease-settle) backwards; } .in-r { animation: from-right 1.7s var(--ease-settle) backwards; } }
+
+  /* scroll reveals run in CSS where supported; elsewhere content is simply there */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes drift { from { translate: 0 0; } to { translate: 0 var(--drift, -40px); } }
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: exit; }
+  }
+
+  ::view-transition-old(root) { animation: .22s ease-in both leave; }
+  ::view-transition-new(root) { animation: .42s var(--ease-settle) both enter; }
+  ::view-transition-group(dish) { animation-duration: .5s; animation-timing-function: var(--ease-settle); }
+  ::view-transition-old(dish), ::view-transition-new(dish) { height: 100%; width: 100%; object-fit: cover; }
+  @keyframes leave { to { opacity: 0; } }
+  @keyframes enter { from { opacity: 0; translate: 0 18px; } }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

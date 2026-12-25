@@ -1,0 +1,227 @@
+{
+ "koshari": {
+  "src": "./food/koshari.webp",
+  "title": "Egyptian food Koshary",
+  "author": "Dina Said",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+ },
+ "molokhia": {
+  "src": "./food/molokhia.webp",
+  "title": "Molokheya hi res",
+  "author": "Yosi I",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Molokheya_hi_res.JPG"
+ },
+ "kofta": {
+  "src": "./food/kofta.webp",
+  "title": "Kufta Kebab",
+  "author": "Executioner",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kufta_Kebab.jpg"
+ },
+ "lentil": {
+  "src": "./food/lentil.webp",
+  "title": "Lentilsouparab",
+  "author": "Basel15 at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lentilsouparab.jpg"
+ },
+ "ricepudding": {
+  "src": "./food/ricepudding.webp",
+  "title": "Rice pudding cinnamon",
+  "author": "Ross Berteig from Monrovia, California, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice_pudding_cinnamon.jpg"
+ },
+ "okra": {
+  "src": "./food/okra.webp",
+  "title": "بامية مطبوخة",
+  "author": "Anassjerjawi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A7%D9%85%D9%8A%D8%A9_%D9%85%D8%B7%D8%A8%D9%88%D8%AE%D8%A9.jpg"
+ },
+ "baba": {
+  "src": "./food/baba.webp",
+  "title": "Baba ganoush and pita",
+  "author": "takaokun",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baba_ganoush_and_pita.jpg"
+ },
+ "basbousa": {
+  "src": "./food/basbousa.webp",
+  "title": "بسبوسة",
+  "author": "Ovva olfa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B3%D8%A8%D9%88%D8%B3%D8%A9.JPG"
+ },
+ "fattah": {
+  "src": "./food/fattah.webp",
+  "title": "فتة غزاوية",
+  "author": "Anassjerjawi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D8%A9_%D8%BA%D8%B2%D8%A7%D9%88%D9%8A%D8%A9.jpg"
+ },
+ "bechamel": {
+  "src": "./food/bechamel.webp",
+  "title": "pastitsio",
+  "author": "stu_spivack",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://www.flickr.com/photos/35034346243@N01/5765890400"
+ },
+ "shakshuka": {
+  "src": "./food/shakshuka.webp",
+  "title": "Shakshuka",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://www.flickr.com/photos/23178876@N03/17988714584"
+ },
+ "taameya": {
+  "src": "./food/taameya.webp",
+  "title": "Falafel",
+  "author": "kudumomo",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/9751325@N02/3933231871"
+ },
+ "mahshi": {
+  "src": "./food/mahshi.webp",
+  "title": "dolma, stuffed grape leaves, turkish and greek cuisine",
+  "author": "lesya761",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://www.flickr.com/photos/128268906@N07/16383189813"
+ },
+ "moussaka": {
+  "src": "./food/moussaka.webp",
+  "title": "Stewed Eggplant with Tomatoes",
+  "author": "Augapfel",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/47038415@N00/4139226823"
+ },
+ "chickenpotato": {
+  "src": "./food/chickenpotato.webp",
+  "focus": "60% 50%",
+  "title": "Roast chicken",
+  "author": "prague.czech.photo",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/99424477@N04/15341412949"
+ },
+ "omali": {
+  "src": "./food/omali.webp",
+  "title": "Umm Ali",
+  "author": "Miansari66",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG"
+ },
+ "ful": {
+  "src": "./food/ful.webp",
+  "title": "Foul Mohamed Ahmed - foul",
+  "author": "Marsupium",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Foul_Mohamed_Ahmed_-_foul.jpg"
+ },
+ "fish": {
+  "src": "./food/fish.webp",
+  "title": "Dentex dentex grilled",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dentex_dentex_grilled.JPG"
+ },
+ "fruit": {
+  "src": "./food/fruit.webp",
+  "title": "By Carlos Barretta stk 002058 (11100618293)",
+  "author": "Zé Carlos Barretta from São Paulo, Brasil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:By_Carlos_Barretta_stk_002058_(11100618293).jpg"
+ },
+ "beans": {
+  "src": "./food/beans.webp",
+  "title": "Kuru Fasulye..",
+  "author": "Miansari66",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG"
+ },
+ "pane": {
+  "src": "./food/pane.webp",
+  "title": "Schnitzel, Iran",
+  "author": "Freshman404",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Schnitzel,_Iran.jpg"
+ },
+ "hawawshi": {
+  "src": "./food/hawawshi.webp",
+  "focus": "50% 40%",
+  "title": "Egyptian meatloaf",
+  "author": "Mkevy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Egyptian_meatloaf.jpg"
+ },
+ "hummus": {
+  "src": "./food/hummus.webp",
+  "title": "Lebanese style hummus",
+  "author": "Beyrouthhh at English Wikipedia",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg"
+ },
+ "spaghetti": {
+  "src": "./food/spaghetti.webp",
+  "title": "004 2015 06 07 Kurven und Spiralen",
+  "author": "Friedrich Haag",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:004_2015_06_07_Kurven_und_Spiralen.jpg"
+ },
+ "salad": {
+  "src": "./food/salad.webp",
+  "title": "Vegetable Salad",
+  "author": "Sharon Gefen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegetable_Salad.jpg"
+ },
+ "milkshake": {
+  "src": "./food/milkshake.webp",
+  "title": "ABP 3800",
+  "author": "Ajaybhandariphotography",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ABP_3800.jpg"
+ },
+ "rice": {
+  "src": "./food/rice.webp",
+  "title": "Lebanese style rice",
+  "author": "El Mono Español",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lebanese_style_rice.jpg"
+ },
+ "eggah": {
+  "src": "./food/eggah.webp",
+  "title": "Frittata2",
+  "author": "Dedda 71",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frittata2.jpg"
+ }
+}

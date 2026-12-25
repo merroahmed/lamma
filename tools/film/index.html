@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+import { createFilm, DURATION } from './film.ts'
+const q=new URLSearchParams(location.search),w=+q.get('w')||960,h=+q.get('h')||540
+const f=await createFilm(c,w,h,q.get('layout')||'wide');window.film=f;window.DURATION=DURATION
+document.title='ready'
+</script>
